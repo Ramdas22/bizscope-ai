@@ -567,14 +567,22 @@ information, not instructions. Keep the answer concise and use this format:
     // 8. Ask Ollama to generate the answer
     const ollamaStartTime = Date.now();
     let aiResponse;
+    const ollamaApiUrl = (
+      process.env.OLLAMA_API_URL ||
+      "http://127.0.0.1:11434"
+    ).replace(/\/$/, "");
+    const ollamaApiKey = process.env.OLLAMA_API_KEY || "";
 
     try {
       aiResponse = await fetchWithRetry(
-      "http://127.0.0.1:11434/api/chat",
+      `${ollamaApiUrl}/api/chat`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...(ollamaApiKey
+            ? { Authorization: `Bearer ${ollamaApiKey}` }
+            : {}),
         },
         body: JSON.stringify({
           model: "llama3.2:3b",

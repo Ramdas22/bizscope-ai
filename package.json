@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/ensure-ollama.mjs && next dev",
+    "ollama-proxy": "node scripts/ollama-public-proxy.mjs",
     "build": "next build",
     "start": "node scripts/ensure-ollama.mjs && next start",
     "lint": "eslint"
