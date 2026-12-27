@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getSupabaseBrowserClient, isSupabaseConfigured } from "../../lib/supabase/client";
 
 export default function SignupPage() {
+  const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "" });
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -46,9 +48,12 @@ export default function SignupPage() {
       setMessage(
         data.session
           ? "Account created successfully. You are now signed in."
-          : "Account created. Check your email to confirm your account before signing in."
+          : "Account created. Check your email for the confirmation link. After confirming, sign in with the same email and password."
       );
       setForm({ name: "", email: "", password: "", confirmPassword: "" });
+      if (data.session) {
+        router.replace("/#account");
+      }
     } catch (signupError) {
       setError(signupError.message || "Could not create your account.");
     } finally {

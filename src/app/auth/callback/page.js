@@ -11,7 +11,15 @@ export default function AuthCallbackPage() {
     async function finishSignIn() {
       try {
         const supabase = getSupabaseBrowserClient();
-        const code = new URLSearchParams(window.location.search).get("code");
+        const callbackParams = new URLSearchParams(window.location.search);
+        const callbackError =
+          callbackParams.get("error_description") ||
+          callbackParams.get("error");
+        const code = callbackParams.get("code");
+
+        if (callbackError) {
+          throw new Error(callbackError);
+        }
 
         if (!code) {
           throw new Error("The authentication callback did not include a code.");

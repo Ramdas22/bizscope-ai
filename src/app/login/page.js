@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getSupabaseBrowserClient, isSupabaseConfigured } from "../../lib/supabase/client";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -21,7 +23,8 @@ export default function LoginPage() {
       if (!isSupabaseConfigured()) throw new Error("Authentication is not configured.");
       const { error: loginError } = await getSupabaseBrowserClient().auth.signInWithPassword({ email, password });
       if (loginError) throw loginError;
-      setMessage("You are signed in successfully. Return to the homepage to continue.");
+      setMessage("You are signed in successfully.");
+      router.replace("/#account");
     } catch (loginError) {
       setError(loginError.message || "Could not sign in.");
     } finally {
