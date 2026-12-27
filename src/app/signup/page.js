@@ -11,6 +11,8 @@ export default function SignupPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [confirmationEmail, setConfirmationEmail] = useState("");
+  const [resending, setResending] = useState(false);
 
   function updateField(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -50,6 +52,7 @@ export default function SignupPage() {
           ? "Account created successfully. You are now signed in."
           : "Account created. Check your email for the confirmation link. After confirming, sign in with the same email and password."
       );
+      setConfirmationEmail(data.session ? "" : form.email);
       setForm({ name: "", email: "", password: "", confirmPassword: "" });
       if (data.session) {
         router.replace("/#account");
@@ -58,6 +61,36 @@ export default function SignupPage() {
       setError(signupError.message || "Could not create your account.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function resendConfirmationEmail() {
+    if (!confirmationEmail) return;
+
+    setResending(true);
+    setError("");
+    setMessage("");
+
+    try {
+      const supabase = getSupabaseBrowserClient();
+      const { error: resendError } = await supabase.auth.resend({
+        type: "signup",
+        email: confirmationEmail,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+
+      if (resendError) throw resendError;
+      setMessage(
+        "A new confirmation link was sent. Check your inbox or spam folder."
+      );
+    } catch (resendError) {
+      setError(
+        resendError.message || "Could not resend the confirmation email."
+      );
+    } finally {
+      setResending(false);
     }
   }
 
@@ -127,6 +160,16 @@ export default function SignupPage() {
 
             {error && <p className="mt-5 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
             {message && <p className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700" role="status">{message}</p>}
+            {confirmationEmail && (
+              <button
+                type="button"
+                onClick={resendConfirmationEmail}
+                disabled={resending}
+                className="mt-3 rounded-md border border-cyan-500 px-4 py-2 text-sm font-semibold text-cyan-700 hover:bg-cyan-50 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {resending ? "Sending again…" : "Resend confirmation email"}
+              </button>
+            )}
 
             <div className="my-7 border-t border-gray-200" />
 
