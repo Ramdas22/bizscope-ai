@@ -1,3 +1,4 @@
+import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 function cleanUrl(value) {
   try {
@@ -675,6 +676,33 @@ console.log("Answer tokens:", aiData.eval_count);
         return `${index + 1}. [${item.title || "Open source"}](${item.url})${date}`;
       })
       .join("\n");
+
+    // Save successful searches for authenticated users
+    try {
+      const supabase = await getSupabaseServerClient();
+
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      if (user && !userError) {
+        const { error: historyError } = await supabase
+          .from("search_history")
+          .insert({
+            user_id: user.id,
+            question: question.trim(),
+            search_mode: researchMode,
+            search_status: "completed",
+          });
+
+        if (historyError) {
+          console.error("Search history save failed:", historyError);
+        }
+      }
+    } catch (trackingError) {
+      console.error("Search tracking error:", trackingError);
+    }
 
     // 10. Return the answer and source information to the frontend
     return Response.json({
