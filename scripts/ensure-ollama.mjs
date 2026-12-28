@@ -1,5 +1,10 @@
 import { spawn } from "node:child_process";
 
+if (process.env.NODE_ENV === "production") {
+  console.log("Skipping local Ollama startup in production.");
+  process.exit(0);
+}
+
 const ollamaUrl = "http://127.0.0.1:11434/api/tags";
 const ollamaBinary = "/Applications/Ollama.app/Contents/Resources/ollama";
 
