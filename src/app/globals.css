@@ -155,12 +155,37 @@ body {
     display: none !important;
   }
 
+  #research-report .report-export-status {
+    display: none !important;
+  }
+
   #research-report .report-content,
   #research-report aside,
   #research-report header,
-  #research-report footer {
+  #research-report footer,
+  #research-report .report-metrics,
+  #research-report .report-metrics > article,
+  #research-report .report-source-mix,
+  #research-report .report-source-mix li,
+  #research-report aside > ol > li {
     border-color: #d1d5db !important;
     background: #ffffff !important;
+  }
+
+  #research-report .report-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #research-report .report-metrics > article,
+  #research-report .report-source-mix,
+  #research-report aside > ol > li {
+    break-inside: avoid;
+  }
+
+  #research-report .report-content h1,
+  #research-report .report-content h2,
+  #research-report .report-content h3 {
+    break-after: avoid;
   }
 
   #research-report a[href^="http"]::after {
