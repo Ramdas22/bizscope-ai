@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import ResearchReport from "./research-report";
 import {
   getSupabaseBrowserClient,
   isSupabaseConfigured,
@@ -54,6 +53,7 @@ export default function ResearchToolPage({ tool }) {
   const [industry, setIndustry] = useState("");
   const [mode, setMode] = useState(tool === "reports" ? "deep" : "quick");
   const [answer, setAnswer] = useState("");
+  const [sources, setSources] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [authUser, setAuthUser] = useState(null);
@@ -78,7 +78,9 @@ export default function ResearchToolPage({ tool }) {
 
     setLoading(true);
     setAnswer("");
+    setSources([]);
     setError("");
+    setSaveMessage("");
 
     try {
       const response = await fetch("/api/search", {
@@ -98,6 +100,7 @@ export default function ResearchToolPage({ tool }) {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Research failed.");
       setAnswer(data.answer || "No answer was returned.");
+      setSources(Array.isArray(data.sources) ? data.sources : []);
     } catch (submitError) {
       setError(submitError.message || "Something went wrong.");
     } finally {
@@ -136,10 +139,6 @@ export default function ResearchToolPage({ tool }) {
     } finally {
       setSaving(false);
     }
-  }
-
-  function handleDownloadPdf() {
-    window.print();
   }
 
   return (
@@ -189,23 +188,16 @@ export default function ResearchToolPage({ tool }) {
 
         {error && <p className="mt-5 rounded-xl border border-red-900 bg-red-950/40 p-4 text-red-300">{error}</p>}
         {answer && (
-          <section id="research-report" className="prose prose-invert mt-8 max-w-none rounded-2xl border border-slate-800 bg-slate-900/70 p-6 print:mt-0 print:border-0 print:bg-white print:p-0 print:text-black">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
-              <h2 className="m-0 text-2xl font-bold text-white">{config.title} Result</h2>
-              <span className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-400">{mode === "deep" ? "Deep Research" : "Quick Search"}</span>
-            </div>
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{answer}</ReactMarkdown>
-            <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-800 pt-5 print:hidden">
-              <button type="button" onClick={handleSaveReport} disabled={saving} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold hover:bg-emerald-500 disabled:opacity-50">
-                {saving ? "Saving..." : "Save Report"}
-              </button>
-              <button type="button" onClick={handleDownloadPdf} className="rounded-lg border border-blue-500 px-4 py-2 text-sm font-semibold text-blue-300 hover:bg-blue-600/20">
-                Download as PDF
-              </button>
-              {saveMessage && <span className="text-sm text-slate-400">{saveMessage}</span>}
-              {!authUser && <a href="/login" className="text-sm text-blue-400 hover:text-blue-300">Sign in to save</a>}
-            </div>
-          </section>
+          <ResearchReport
+            answer={answer}
+            canSave={Boolean(authUser)}
+            mode={mode}
+            onSave={handleSaveReport}
+            question={question}
+            saveMessage={saveMessage}
+            saving={saving}
+            sources={sources}
+          />
         )}
       </div>
     </main>

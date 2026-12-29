@@ -25,15 +25,148 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.report-content {
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+
+.report-content h1,
+.report-content h2,
+.report-content h3,
+.report-content h4 {
+  color: #f8fafc;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.report-content h1 {
+  margin: 2rem 0 1rem;
+  font-size: 1.75rem;
+}
+
+.report-content h2 {
+  margin: 2.25rem 0 0.9rem;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 0.55rem;
+  color: #bfdbfe;
+  font-size: 1.35rem;
+}
+
+.report-content h3 {
+  margin: 1.75rem 0 0.7rem;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+.report-content p,
+.report-content ul,
+.report-content ol,
+.report-content blockquote,
+.report-content table {
+  margin: 0 0 1.15rem;
+}
+
+.report-content ul,
+.report-content ol {
+  padding-left: 1.5rem;
+}
+
+.report-content ul {
+  list-style: disc;
+}
+
+.report-content ol {
+  list-style: decimal;
+}
+
+.report-content li + li {
+  margin-top: 0.4rem;
+}
+
+.report-content a {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.report-content blockquote {
+  border-left: 3px solid #6366f1;
+  padding-left: 1rem;
+  color: #cbd5e1;
+}
+
+.report-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.report-content th,
+.report-content td {
+  border: 1px solid #334155;
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.report-content th {
+  background: #1e293b;
+  color: #bfdbfe;
+}
+
+.report-content code {
+  border-radius: 0.25rem;
+  background: #1e293b;
+  padding: 0.15rem 0.3rem;
+  color: #bfdbfe;
+}
+
 @media print {
+  @page {
+    margin: 14mm;
+  }
+
   body {
     background: #ffffff !important;
     color: #111827 !important;
   }
 
+  body * {
+    visibility: hidden !important;
+  }
+
   #research-report,
   #research-report * {
+    visibility: visible !important;
     color: #111827 !important;
+  }
+
+  #research-report {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  #research-report .report-export-controls {
+    display: none !important;
+  }
+
+  #research-report .report-content,
+  #research-report aside,
+  #research-report header,
+  #research-report footer {
+    border-color: #d1d5db !important;
+    background: #ffffff !important;
+  }
+
+  #research-report a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    overflow-wrap: anywhere;
+    font-size: 0.8em;
   }
 }
 

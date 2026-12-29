@@ -2,8 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import ResearchReport from "../components/research-report";
 import {
   getSupabaseBrowserClient,
   isSupabaseConfigured,
@@ -46,6 +45,7 @@ export default function Home() {
   const [language, setLanguage] = useState("English");
   const [mode, setMode] = useState("quick");
   const [answer, setAnswer] = useState("");
+  const [sources, setSources] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [loginEmail, setLoginEmail] = useState("");
@@ -221,7 +221,9 @@ export default function Home() {
 
     setLoading(true);
     setAnswer("");
+    setSources([]);
     setError("");
+    setSavedMessage("");
 
     try {
       const response = await fetch("/api/search", {
@@ -250,6 +252,7 @@ export default function Home() {
       }
 
       setAnswer(data.answer);
+      setSources(Array.isArray(data.sources) ? data.sources : []);
     } catch (err) {
       setError(err.message || "Something went wrong.");
     } finally {
@@ -343,6 +346,7 @@ export default function Home() {
 
   function openSavedResearch(item) {
     setAnswer(item.answer);
+    setSources([]);
     setQuestion(item.question || item.title);
     setMode(item.mode || "quick");
     setBudget(item.budget ? String(item.budget) : "");
@@ -655,91 +659,16 @@ export default function Home() {
 
         {/* Research Results */}
         {answer && (
-          <section className="mt-10 overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 text-left">
-
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 px-6 py-5">
-
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-wider text-blue-400">
-                  BizScope AI Report
-                </p>
-
-                <h3 className="mt-1 text-xl font-bold">
-                  {mode === "deep"
-                    ? "Deep Research Results"
-                    : "Quick Search Results"}
-                </h3>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => navigator.clipboard.writeText(answer)}
-                  className="rounded-lg border border-slate-600 px-4 py-2 text-sm text-slate-300 hover:border-blue-500 hover:text-white"
-                >
-                  Copy Answer
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSaveResearch}
-                  disabled={savedLoading}
-                  className="rounded-lg border border-emerald-600/70 px-4 py-2 text-sm text-emerald-300 hover:bg-emerald-900/20 disabled:opacity-50"
-                >
-                  {savedLoading ? "Saving…" : "Save Report"}
-                </button>
-              </div>
-
-            </div>
-
-            <div className="overflow-x-auto px-6 py-8 text-slate-200">
-
-              <article
-                className="max-w-none break-words text-base leading-8
-                [&_h1]:mb-5 [&_h1]:mt-8 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-white
-                [&_h2]:mb-4 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-blue-300
-                [&_h3]:mb-3 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-white
-                [&_p]:mb-5
-                [&_strong]:font-bold [&_strong]:text-white
-                [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-7
-                [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-7
-                [&_li]:pl-1
-                [&_a]:text-blue-400 [&_a]:underline [&_a]:underline-offset-4
-                [&_blockquote]:my-5 [&_blockquote]:border-l-4 [&_blockquote]:border-blue-500 [&_blockquote]:pl-4 [&_blockquote]:text-slate-400
-                [&_hr]:my-8 [&_hr]:border-slate-700
-                [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm
-                [&_th]:border [&_th]:border-slate-700 [&_th]:bg-slate-800 [&_th]:p-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-blue-300
-                [&_td]:border [&_td]:border-slate-700 [&_td]:p-3
-                [&_tr:nth-child(even)]:bg-slate-800/40
-                [&_code]:rounded [&_code]:bg-slate-800 [&_code]:px-2 [&_code]:py-1 [&_code]:text-blue-300"
-              >
-
-                <ReactMarkdown
-                  remarkPlugins={[remarkGfm]}
-                  components={{
-                    a: ({ children, href }) => (
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {children}
-                      </a>
-                    ),
-                  }}
-                >
-                  {answer}
-                </ReactMarkdown>
-
-              </article>
-            </div>
-
-            {/* Footer of Report */}
-            <div className="border-t border-slate-700 px-6 py-4 text-xs text-slate-500">
-              Generated by BizScope AI using local AI.
-              Verify important business estimates independently.
-            </div>
-
-          </section>
+          <ResearchReport
+            answer={answer}
+            canSave={Boolean(authUser)}
+            mode={mode}
+            onSave={handleSaveResearch}
+            question={question}
+            saveMessage={savedMessage}
+            saving={savedLoading}
+            sources={sources}
+          />
         )}
 
         {/* Saved Research Workspace */}
