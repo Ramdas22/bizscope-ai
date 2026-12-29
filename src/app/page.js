@@ -424,7 +424,7 @@ export default function Home() {
             <a href="/strategy" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Strategy</a>
             <a href="/reports" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Reports</a>
             <a href="#saved-workspace" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Saved Reports</a>
-            <a href="#settings" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Settings</a>
+            <a href="/settings" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Settings</a>
             <a href="/contact" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Contact Us</a>
             {authUser ? (
               <a href="#account" className="mt-2 flex items-center gap-3 rounded-lg border border-emerald-700/60 px-3 py-2 hover:border-emerald-400 hover:bg-slate-900 hover:text-white" title={`Signed in as ${profileName}`}>
