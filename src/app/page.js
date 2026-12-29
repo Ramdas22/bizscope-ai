@@ -1050,28 +1050,129 @@ export default function Home() {
             <a href="/contact" className="mt-4 inline-block text-sm font-semibold text-blue-400 hover:text-blue-300">Get in touch →</a>
           </article>
 
-          <article id="pricing" className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 lg:col-span-3">
-            <div className="text-center">
-              <p className="text-sm font-semibold uppercase tracking-wider text-blue-400">Simple plans for every stage</p>
-              <h3 className="mt-2 text-2xl font-bold text-white">Pricing</h3>
-              <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-                BizScope AI is currently a local demo. The following plans and prices are proposed for launch and are not live offers.
+          <section id="pricing" aria-labelledby="pricing-title" className="rounded-2xl border border-slate-800 bg-[#09090b] p-5 sm:p-8 lg:col-span-3">
+            <header className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">Plans for every stage</p>
+              <h3 id="pricing-title" className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Choose your research plan</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-400">
+                The free research experience is available now. Paid plan pricing and features have not been announced.
               </p>
-            </div>
+            </header>
 
-            <div className="mt-6 grid gap-4">
-              <div className="rounded-2xl border border-slate-700 bg-slate-950/60 p-5">
-                <h4 className="text-lg font-semibold text-white">Free Plan</h4>
-                <p className="mt-3 text-3xl font-bold text-blue-300">₹0</p>
-                <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-400">
-                  <li>• Limited Quick Searches</li>
-                  <li>• Basic business research</li>
-                  <li>• Market insights</li>
-                  <li>• Access to business ideas</li>
-                </ul>
-              </div>
+            <div className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-4 xl:items-stretch">
+              {[
+                {
+                  name: "Free",
+                  price: "₹0",
+                  subtext: "Free for everyone",
+                  status: "Available now",
+                  features: [
+                    "Quick business research",
+                    "Market insights",
+                    "Business idea exploration",
+                    "Source-backed reports",
+                  ],
+                  action: "Get started",
+                  href: "#search",
+                },
+                {
+                  name: "Basic",
+                  price: "Coming soon",
+                  subtext: "Pricing to be announced",
+                  status: "Plan details pending",
+                  features: [
+                    "Paid features not announced",
+                    "Usage limits not announced",
+                    "No paid access is available yet",
+                  ],
+                  action: "Explore the free plan",
+                  href: "#search",
+                },
+                {
+                  name: "Business",
+                  price: "Coming soon",
+                  subtext: "Pricing to be announced",
+                  status: "Plan details pending",
+                  features: [
+                    "Paid features not announced",
+                    "Usage limits not announced",
+                    "No paid access is available yet",
+                  ],
+                  action: "Explore the free plan",
+                  href: "#search",
+                  featured: true,
+                },
+                {
+                  name: "Enterprise",
+                  price: "Contact us",
+                  subtext: "No active enterprise offer",
+                  status: "Details to be announced",
+                  features: [
+                    "Enterprise plan not yet available",
+                    "Custom pricing not yet published",
+                    "Contact support for updates",
+                  ],
+                  action: "Contact us",
+                  href: "#contact",
+                },
+              ].map((plan) => (
+                <article
+                  aria-labelledby={`pricing-${plan.name.toLowerCase()}-title`}
+                  className={`relative flex flex-col rounded-2xl border px-5 py-5 ${
+                    plan.featured
+                      ? "z-10 border-violet-400/70 bg-[#17171a] shadow-[0_0_40px_rgba(124,58,237,0.16)] xl:-my-4 xl:py-7"
+                      : "border-slate-800 bg-[#101012]"
+                  }`}
+                  key={plan.name}
+                >
+                  {plan.featured && (
+                    <span className="absolute right-4 top-4 rounded-full border border-violet-400/30 bg-violet-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-violet-200">
+                      Featured
+                    </span>
+                  )}
+                  <header className="min-h-24 border-b border-slate-800 pb-4">
+                    <h4 id={`pricing-${plan.name.toLowerCase()}-title`} className="text-xl font-semibold text-white">
+                      {plan.name}
+                    </h4>
+                    <p className={`mt-3 font-semibold ${plan.featured ? "text-2xl text-white" : "text-xl text-slate-100"}`}>
+                      {plan.price}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">{plan.subtext}</p>
+                  </header>
+
+                  <p className="mt-4 min-h-10 text-xs font-medium text-slate-400">{plan.status}</p>
+                  <ul className="mt-3 flex-1 space-y-4 pb-8 text-sm leading-5 text-slate-300">
+                    {plan.features.map((feature) => (
+                      <li className="flex items-start gap-2.5" key={feature}>
+                        <span
+                          aria-hidden="true"
+                          className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full text-[10px] ${
+                            plan.name === "Free"
+                              ? "bg-violet-500/25 text-violet-200"
+                              : "bg-slate-800 text-slate-500"
+                          }`}
+                        >
+                          {plan.name === "Free" ? "✓" : "•"}
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a
+                    className={`mt-auto block rounded-xl border px-4 py-3 text-center text-sm font-semibold transition ${
+                      plan.featured
+                        ? "border-white bg-white text-slate-950 hover:bg-violet-100"
+                        : "border-slate-700 bg-[#232326] text-slate-100 hover:border-violet-400/50 hover:bg-[#2b2b30]"
+                    }`}
+                    href={plan.href}
+                  >
+                    {plan.action}
+                  </a>
+                </article>
+              ))}
             </div>
-          </article>
+          </section>
 
           <article id="privacy" className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 lg:col-span-3">
             <h3 className="text-xl font-bold text-white">Privacy Policy</h3>
