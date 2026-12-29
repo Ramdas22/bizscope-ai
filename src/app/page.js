@@ -406,116 +406,118 @@ export default function Home() {
 
   return (
     <main
-      className={`min-h-screen text-white ${settings.theme === "Light" ? "bg-slate-100 text-slate-900" : "bg-slate-950"} ${settings.fontSize === "Large" ? "text-lg" : settings.fontSize === "Small" ? "text-sm" : ""}`}
+      className={`landing-shell min-h-screen text-white ${settings.theme === "Light" ? "landing-shell-light" : ""} ${settings.fontSize === "Large" ? "text-lg" : settings.fontSize === "Small" ? "text-sm" : ""}`}
       data-layout={settings.layout.toLowerCase()}
     >
 
       {/* Navigation */}
-      <nav className="border-b border-slate-800 bg-slate-950 px-6 py-5 lg:fixed lg:inset-y-0 lg:left-0 lg:z-20 lg:flex lg:w-64 lg:flex-col lg:border-b-0 lg:border-r lg:px-5 lg:py-7">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 lg:flex-col lg:items-stretch lg:justify-start">
-          <a href="#search" className="text-2xl font-bold text-blue-400 lg:border-b lg:border-slate-800 lg:pb-7">
-            BizScope AI
+      <nav className="landing-nav sticky top-0 z-30 px-5 sm:px-8">
+        <div className="mx-auto flex min-h-[76px] max-w-7xl flex-wrap items-center justify-between gap-4">
+          <a href="#search" className="flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-xl border border-violet-400/30 bg-violet-500/10 text-violet-300">
+              <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24">
+                <path d="M3 19h18M5 16l5-5 3 2 6-7" />
+                <path d="M15 6h4v4" />
+              </svg>
+            </span>
+            <span>BizScope <strong className="text-violet-300">AI</strong></span>
           </a>
-          <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm text-slate-300 lg:mt-8 lg:flex-col lg:items-stretch lg:justify-start lg:gap-2">
-            <a href="#search" onClick={(event) => { event.preventDefault(); openResearchTool(""); }} className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">AI Business Search</a>
-            <a href="/business-ideas" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Business Ideas</a>
-            <a href="/market-research" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Market Research</a>
-            <a href="/competitors" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Competitors</a>
-            <a href="/strategy" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Strategy</a>
-            <a href="/reports" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Reports</a>
-            <a href="#saved-workspace" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Saved Reports</a>
-            <a href="/settings" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Settings</a>
-            <a href="/contact" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Contact Us</a>
+          <div className="hidden items-center gap-7 text-sm text-slate-400 md:flex">
+            <a href="#reports" className="transition hover:text-white">Features</a>
+            <a href="#tools-title" className="transition hover:text-white">Use cases</a>
+            <a href="#pricing" className="transition hover:text-white">Pricing</a>
+            <a href="/settings" className="transition hover:text-white">Settings</a>
+          </div>
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <a href="#account" className="rounded-full px-3 py-2 text-sm text-slate-300 transition hover:text-white">
+              {authUser ? "My account" : "Log in"}
+            </a>
+            <a href="#search" onClick={(event) => { event.preventDefault(); openResearchTool(""); }} className="rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-sm font-medium text-white transition hover:border-violet-300/50 hover:bg-violet-500/15">
+              Start research
+            </a>
             {authUser ? (
-              <a href="#account" className="mt-2 flex items-center gap-3 rounded-lg border border-emerald-700/60 px-3 py-2 hover:border-emerald-400 hover:bg-slate-900 hover:text-white" title={`Signed in as ${profileName}`}>
-                {profileLogo ? (
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-lg" aria-hidden="true">{profileLogo}</span>
-                ) : profileImage ? (
-                  <img src={profileImage} alt="" className="h-8 w-8 rounded-full object-cover" />
-                ) : (
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">{profileInitials}</span>
-                )}
-                <span className="min-w-0 truncate">{profileName}</span>
+              <a href="#account" aria-label={`Signed in as ${profileName}`} className="hidden h-9 w-9 items-center justify-center rounded-full bg-violet-500/20 text-xs font-bold text-violet-200 sm:flex">
+                {profileInitials}
               </a>
-            ) : (
-              <a href="#account" className="mt-2 rounded-lg border border-slate-700 px-3 py-2 hover:border-blue-500 hover:bg-slate-900 hover:text-white">
-                Login / Register
-              </a>
-            )}
+            ) : null}
           </div>
         </div>
       </nav>
 
-      <div className="lg:pl-64">
-      <section id="search" className="mx-auto max-w-5xl px-6 py-20 text-center">
+      <div>
+      <section id="search" className="landing-hero relative isolate mx-auto flex min-h-[calc(100vh-76px)] max-w-7xl items-start justify-center overflow-hidden px-5 pb-16 pt-12 text-center sm:px-8 sm:pt-16 lg:pt-20">
+        <div aria-hidden="true" className="landing-orb" />
+        <div aria-hidden="true" className="landing-particles" />
+        <div aria-hidden="true" className="landing-grid" />
+        <div className="relative z-10 w-full">
 
         {/* Hero Section */}
-        <p className="mb-4 font-semibold text-blue-400">
-          THINK SMARTER. BUILD BETTER.
+        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/[0.07] px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-violet-200 sm:text-sm">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-fuchsia-300 shadow-[0_0_12px_rgba(232,121,249,0.9)]" />
+          Evidence-led business research
         </p>
 
-        <h2 className="text-4xl font-bold md:text-6xl">
-          Your Business Questions,
-          <span className="text-blue-400">
-            {" "}Answered by AI.
-          </span>
+        <h2 className="mx-auto max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl md:text-7xl">
+          Make your next move
+          <span className="landing-title-glow block">with better research.</span>
         </h2>
 
-        <p className="mt-6 text-lg text-slate-400">
-          Research markets, discover opportunities, analyse competitors
-          and explore business ideas with AI.
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-300/75 sm:text-lg sm:leading-8">
+          Explore markets, validate business ideas, and understand competitors with clear, source-backed research.
         </p>
 
         {/* Research Mode Selector */}
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 flex flex-wrap justify-center gap-2.5">
 
           <button
             type="button"
+            aria-pressed={mode === "quick"}
             onClick={() => setMode("quick")}
-            className={`rounded-xl border px-6 py-3 font-semibold transition ${
+            className={`rounded-full border px-5 py-2.5 text-left text-sm font-medium transition ${
               mode === "quick"
-                ? "border-blue-500 bg-blue-600/20 text-blue-300"
-                : "border-slate-700 bg-slate-900 text-slate-400 hover:border-blue-500"
+                ? "border-violet-300/50 bg-violet-400/15 text-violet-100 shadow-[0_0_24px_rgba(139,92,246,0.16)]"
+                : "border-white/10 bg-white/[0.04] text-slate-400 hover:border-violet-300/30 hover:text-slate-200"
             }`}
           >
-            ⚡ Quick Search
-
-            <span className="mt-1 block text-xs font-normal">
-              Fast answers and key insights
-            </span>
+            <span aria-hidden="true" className="mr-2 text-violet-300">✦</span>Quick search
           </button>
 
           <button
             type="button"
+            aria-pressed={mode === "deep"}
             onClick={() => setMode("deep")}
-            className={`rounded-xl border px-6 py-3 font-semibold transition ${
+            className={`rounded-full border px-5 py-2.5 text-left text-sm font-medium transition ${
               mode === "deep"
-                ? "border-purple-500 bg-purple-600/20 text-purple-300"
-                : "border-slate-700 bg-slate-900 text-slate-400 hover:border-purple-500"
+                ? "border-fuchsia-300/50 bg-fuchsia-400/15 text-fuchsia-100 shadow-[0_0_24px_rgba(217,70,239,0.16)]"
+                : "border-white/10 bg-white/[0.04] text-slate-400 hover:border-fuchsia-300/30 hover:text-slate-200"
             }`}
           >
-            🔬 Deep Research
-
-            <span className="mt-1 block text-xs font-normal">
-              Detailed analysis and reports
-            </span>
+            <span aria-hidden="true" className="mr-2 text-fuchsia-300">◈</span>Deep research
           </button>
 
         </div>
 
         {/* Search Form */}
-        <form onSubmit={handleSearch} className="mt-10">
+        <form onSubmit={handleSearch} className="mx-auto mt-5 max-w-4xl">
 
-          <div className="rounded-2xl border border-slate-700 bg-slate-900 p-3 text-left">
-            <div className="flex flex-col gap-3 lg:flex-row">
-              <input
+          <div className="landing-prompt rounded-[26px] p-4 text-left sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-2 pb-4">
+              <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-violet-400/10 text-violet-300">✦</span>
+                Start a research brief
+              </span>
+              <span className="text-xs text-slate-500">Web research · cited sources</span>
+            </div>
+            <textarea
+                rows={2}
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask anything about business..."
+                placeholder="What business question can we help you explore?"
                 aria-label="Business question"
-                className="min-w-0 flex-1 rounded-xl bg-transparent px-4 py-3 outline-none ring-1 ring-slate-700 focus:ring-blue-500"
+                className="mt-2 min-h-24 w-full resize-y rounded-xl bg-transparent px-3 py-4 text-base leading-7 text-white outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-violet-400/50 sm:px-4 sm:text-lg"
               />
 
+            <div className="mt-2 grid gap-2 border-t border-white/[0.08] pt-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
               <input
                 type="number"
                 min="1"
@@ -524,7 +526,7 @@ export default function Home() {
                 onChange={(e) => setBudget(e.target.value)}
                 placeholder="Max budget (₹)"
                 aria-label="Maximum investment budget in rupees"
-                className="w-full rounded-xl bg-transparent px-4 py-3 outline-none ring-1 ring-slate-700 focus:ring-blue-500 lg:w-48"
+                className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.035] px-3.5 py-3 text-sm text-slate-200 outline-none placeholder:text-slate-500 focus:border-violet-400/50"
               />
 
               <input
@@ -532,24 +534,24 @@ export default function Home() {
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="State or city"
                 aria-label="Business location"
-                className="w-full rounded-xl bg-transparent px-4 py-3 outline-none ring-1 ring-slate-700 focus:ring-blue-500 lg:w-48"
+                className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.035] px-3.5 py-3 text-sm text-slate-200 outline-none placeholder:text-slate-500 focus:border-violet-400/50"
               />
 
               <button
                 type="submit"
                 disabled={loading || !question.trim()}
-                className="rounded-xl bg-blue-600 px-8 py-3 font-semibold hover:bg-blue-500 disabled:opacity-50"
+                className="rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(147,51,234,0.25)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-2 lg:col-span-1"
               >
                 {loading
                   ? "Researching..."
                   : mode === "deep"
-                  ? "Start Research"
-                  : "Search"}
+                  ? "Start research →"
+                  : "Explore →"}
               </button>
             </div>
 
-            <details className="mt-3 rounded-xl border border-slate-800 bg-slate-950/40 px-4 py-3">
-              <summary className="cursor-pointer text-sm font-semibold text-slate-300">
+            <details className="mt-3 rounded-xl border border-white/[0.07] bg-black/20 px-4 py-3">
+              <summary className="cursor-pointer text-sm font-medium text-slate-400 transition hover:text-slate-200">
                 Idea Finder preferences (optional)
               </summary>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -603,6 +605,14 @@ export default function Home() {
             </details>
           </div>
         </form>
+
+        <div className="mx-auto mt-7 flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-500">
+          <span>Market research</span>
+          <span aria-hidden="true" className="text-violet-400/70">✦</span>
+          <span>Idea validation</span>
+          <span aria-hidden="true" className="text-violet-400/70">✦</span>
+          <span>Competitor insights</span>
+        </div>
 
         {/* Reports */}
         <section id="reports" className="mt-10 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left">
@@ -1120,6 +1130,7 @@ export default function Home() {
           </article>
         </section>
 
+        </div>
       </section>
 
       {/* Footer */}
