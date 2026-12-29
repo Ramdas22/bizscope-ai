@@ -8,6 +8,45 @@ import {
   isSupabaseConfigured,
 } from "../lib/supabase/client";
 
+const researchToolOptions = [
+  {
+    id: "general",
+    label: "General research",
+    prompt: "",
+    description: "Explore a business question using current sources.",
+  },
+  {
+    id: "business-ideas",
+    label: "Business ideas",
+    prompt: "Suggest practical business ideas for my budget, location, and skills.",
+    description: "Find practical opportunities matched to your situation.",
+  },
+  {
+    id: "market-research",
+    label: "Market research",
+    prompt: "Research demand, customer segments, trends, and market conditions for my business idea.",
+    description: "Understand customers, demand, and market conditions.",
+  },
+  {
+    id: "competitors",
+    label: "Competitor analysis",
+    prompt: "Analyse relevant competitors, their positioning, and ways my business could stand apart.",
+    description: "Compare competitors and identify differentiation opportunities.",
+  },
+  {
+    id: "strategy",
+    label: "Startup strategy",
+    prompt: "Create a practical startup strategy with launch steps, investment considerations, and risks.",
+    description: "Turn an idea into a practical launch plan.",
+  },
+  {
+    id: "reports",
+    label: "Research report",
+    prompt: "Prepare a detailed, source-backed business research report with findings, costs, risks, and recommendations.",
+    description: "Build a structured report with citations and recommendations.",
+  },
+];
+
 export default function Home() {
   const defaultSettings = {
     defaultMode: "quick",
@@ -44,6 +83,7 @@ export default function Home() {
   const [onlinePreference, setOnlinePreference] = useState("Any");
   const [language, setLanguage] = useState("English");
   const [mode, setMode] = useState("quick");
+  const [selectedResearchTool, setSelectedResearchTool] = useState("general");
   const [answer, setAnswer] = useState("");
   const [sources, setSources] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -242,6 +282,7 @@ export default function Home() {
           onlinePreference,
           language,
           preferences: settings,
+          researchTool: selectedResearchTool,
         }),
       });
 
@@ -355,9 +396,29 @@ export default function Home() {
     window.location.hash = "reports";
   }
 
-  function openResearchTool(questionText) {
-    if (questionText) setQuestion(questionText);
-    setMode("quick");
+  function selectResearchTool(toolId, questionText) {
+    const nextTool = researchToolOptions.find((tool) => tool.id === toolId);
+    if (!nextTool) return;
+
+    const currentTool = researchToolOptions.find((tool) => tool.id === selectedResearchTool);
+    setSelectedResearchTool(nextTool.id);
+
+    if (questionText !== undefined) {
+      setQuestion(questionText);
+    } else if (!question.trim() || question === currentTool?.prompt) {
+      setQuestion(nextTool.prompt);
+    }
+
+    setMode(nextTool.id === "reports" ? "deep" : "quick");
+  }
+
+  function openResearchTool(questionText, toolId) {
+    if (toolId) {
+      selectResearchTool(toolId, questionText);
+    } else if (questionText) {
+      setQuestion(questionText);
+    }
+
     window.location.hash = "search";
     window.requestAnimationFrame(() => {
       document.getElementById("search")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -469,6 +530,30 @@ export default function Home() {
         <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-300/75 sm:text-lg sm:leading-8">
           Explore markets, validate business ideas, and understand competitors with clear, source-backed research.
         </p>
+
+        <div className="mx-auto mt-8 max-w-4xl">
+          <p className="mb-3 text-sm font-medium text-slate-300">Choose a research focus</p>
+          <div aria-label="Research focus" className="flex flex-wrap justify-center gap-2" role="group">
+            {researchToolOptions.map((tool) => (
+              <button
+                aria-pressed={selectedResearchTool === tool.id}
+                className={`rounded-full border px-4 py-2 text-sm transition ${
+                  selectedResearchTool === tool.id
+                    ? "border-violet-300/50 bg-violet-400/15 text-violet-100"
+                    : "border-white/10 bg-white/[0.04] text-slate-400 hover:border-violet-300/30 hover:text-slate-200"
+                }`}
+                key={tool.id}
+                onClick={() => selectResearchTool(tool.id)}
+                type="button"
+              >
+                {tool.label}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-slate-500">
+            {researchToolOptions.find((tool) => tool.id === selectedResearchTool)?.description}
+          </p>
+        </div>
 
         {/* Research Mode Selector */}
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
@@ -725,17 +810,17 @@ export default function Home() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              ["business-ideas", "Business Ideas", "Explore practical business opportunities using your budget and location.", "Suggest business ideas"],
-              ["market-research", "Market Research", "Understand demand, customers, trends and market conditions.", "Research a market"],
-              ["competitor-analysis", "Competitor Analysis", "Compare competitors, positioning, strengths and business risks.", "Analyse competitors"],
-              ["startup-strategy", "Startup Strategy", "Turn a business idea into a clear, evidence-based action plan.", "Build a strategy"],
-            ].map(([id, title, description, questionText]) => (
+              ["business-ideas", "Business Ideas", "Explore practical business opportunities using your budget and location.", "Suggest business ideas", "business-ideas"],
+              ["market-research", "Market Research", "Understand demand, customers, trends and market conditions.", "Research a market", "market-research"],
+              ["competitor-analysis", "Competitor Analysis", "Compare competitors, positioning, strengths and business risks.", "Analyse competitors", "competitors"],
+              ["startup-strategy", "Startup Strategy", "Turn a business idea into a clear, evidence-based action plan.", "Build a strategy", "strategy"],
+            ].map(([id, title, description, questionText, toolId]) => (
               <article id={id} key={id} className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
                 <h4 className="text-lg font-semibold text-white">{title}</h4>
                 <p className="mt-2 text-sm leading-6 text-slate-400">{description}</p>
                 <a
                   href="#search"
-                  onClick={(event) => { event.preventDefault(); openResearchTool(questionText); }}
+                  onClick={(event) => { event.preventDefault(); openResearchTool(questionText, toolId); }}
                   className="mt-4 inline-block text-sm font-semibold text-blue-400 hover:text-blue-300"
                 >
                   {questionText} →

@@ -80,7 +80,7 @@ const answerToggles = [
 const navItems = [
   { href: "/", label: "Overview", icon: "overview" },
   { href: "/workspace", label: "Workspace", icon: "workspace" },
-  { href: "/reports", label: "Saved research", icon: "saved" },
+  { href: "/#saved-workspace", label: "Saved research", icon: "saved" },
   { href: "/settings", label: "Settings", icon: "settings" },
   { href: "/contact", label: "Help & support", icon: "help" },
 ];
@@ -492,7 +492,7 @@ export default function SettingsPage() {
                         <Link className="rounded-xl border border-[#292b2e] bg-[#151618] p-4 text-sm font-medium text-slate-200 transition hover:border-blue-500/60" href="/workspace#profile">
                           Manage profile <span className="float-right text-blue-400">→</span>
                         </Link>
-                        <Link className="rounded-xl border border-[#292b2e] bg-[#151618] p-4 text-sm font-medium text-slate-200 transition hover:border-blue-500/60" href="/reports">
+                        <Link className="rounded-xl border border-[#292b2e] bg-[#151618] p-4 text-sm font-medium text-slate-200 transition hover:border-blue-500/60" href="/#saved-workspace">
                           Saved research <span className="float-right text-blue-400">→</span>
                         </Link>
                         <Link className="rounded-xl border border-[#292b2e] bg-[#151618] p-4 text-sm font-medium text-slate-200 transition hover:border-blue-500/60" href="/login">

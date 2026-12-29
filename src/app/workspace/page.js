@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import Link from "next/link";
 import {
   getSupabaseBrowserClient,
   isSupabaseConfigured,
@@ -417,12 +418,7 @@ export default function Home() {
             BizScope AI
           </a>
           <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm text-slate-300 lg:mt-8 lg:flex-col lg:items-stretch lg:justify-start lg:gap-2">
-            <a href="#search" onClick={(event) => { event.preventDefault(); openResearchTool(""); }} className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">AI Business Search</a>
-            <a href="/business-ideas" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Business Ideas</a>
-            <a href="/market-research" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Market Research</a>
-            <a href="/competitors" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Competitors</a>
-            <a href="/strategy" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Strategy</a>
-            <a href="/reports" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Reports</a>
+            <Link href="/#search" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">All research tools</Link>
             <a href="#saved-workspace" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Saved Reports</a>
             <a href="#settings" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Settings</a>
             <a href="/contact" className="rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white">Contact Us</a>

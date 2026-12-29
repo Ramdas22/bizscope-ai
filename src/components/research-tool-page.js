@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import ResearchReport from "./research-report";
 import {
   getSupabaseBrowserClient,
@@ -146,17 +147,13 @@ export default function ResearchToolPage({ tool }) {
       <nav className="border-b border-slate-800 bg-slate-950 px-6 py-5 print:hidden">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-5">
-            <a href="/" className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:border-blue-500 hover:text-white">
+            <Link href="/" className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:border-blue-500 hover:text-white">
               ← Back to homepage
-            </a>
-            <a href="/" className="text-2xl font-bold text-blue-400">BizScope AI</a>
+            </Link>
+            <Link href="/" className="text-2xl font-bold text-blue-400">BizScope AI</Link>
           </div>
           <div className="flex flex-wrap gap-2 text-sm text-slate-300">
-            <a href="/business-ideas" className="rounded-lg px-3 py-2 hover:bg-slate-800">Ideas</a>
-            <a href="/market-research" className="rounded-lg px-3 py-2 hover:bg-slate-800">Market</a>
-            <a href="/competitors" className="rounded-lg px-3 py-2 hover:bg-slate-800">Competitors</a>
-            <a href="/strategy" className="rounded-lg px-3 py-2 hover:bg-slate-800">Strategy</a>
-            <a href="/reports" className="rounded-lg px-3 py-2 hover:bg-slate-800">Reports</a>
+            <Link href="/#search" className="rounded-lg px-3 py-2 hover:bg-slate-800">All research tools</Link>
           </div>
         </div>
       </nav>

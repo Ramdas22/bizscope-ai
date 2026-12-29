@@ -1,5 +1,5 @@
-import ResearchToolPage from "../../components/research-tool-page";
+import { redirect } from "next/navigation";
 
 export default function ReportsPage() {
-  return <ResearchToolPage tool="reports" />;
+  redirect("/#search");
 }
